@@ -45,6 +45,11 @@ Three things are written in Lean:
 3. **A refinement proof** that, for every clock cycle, the hardware described
    by the artifact drives the LED exactly as the specification says.
 
+If the hardware terms in the code (flip-flop, look-up table, `FDRE`,
+`CARRY4`, `BUFG`, ...) are unfamiliar, [`HARDWARE.md`](HARDWARE.md) explains
+them for a reader who knows Lean but not hardware, and follows one clock
+cycle of blinky through the cells the tools produced.
+
 ## What is proved
 
 There are three theorems, one for each artifact the build produces. Each
@@ -262,6 +267,7 @@ lean/VeryFPGA/
                           ctrlblink: netlist, routed design, bitstream
 test/                     cross-checks and mutation tests
 TRUST.md                  what is proved, what is assumed
+HARDWARE.md               hardware terms for Lean readers, worked example
 TOOLS.md                  tool versions
 ```
 
