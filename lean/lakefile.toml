@@ -1,0 +1,44 @@
+name = "VeryFPGA"
+version = "0.1.0"
+defaultTargets = ["VeryFPGA"]
+
+# The netlist the proof is about. Declared as an input so that a changed
+# netlist rebuilds VeryFPGA.Blinky and every proof that imports it.
+[[input_file]]
+name = "blinkyJson"
+path = "../build/blinky.json"
+
+# The routed blinky design.
+[[input_file]]
+name = "blinkyFasm"
+path = "../build/blinky.fasm"
+
+# The blinky bitstream.
+[[input_file]]
+name = "blinkyBit"
+path = "../build/blinky.bit"
+
+# ctrlblink: netlist, routed design, bitstream, and nextpnr's placed
+# netlist (read only as a proof hint).
+[[input_file]]
+name = "ctrlJson"
+path = "../build/ctrlblink.json"
+
+[[input_file]]
+name = "ctrlFasm"
+path = "../build/ctrlblink.fasm"
+
+[[input_file]]
+name = "ctrlBit"
+path = "../build/ctrlblink.bit"
+
+[[input_file]]
+name = "ctrlPlaced"
+path = "../build/ctrlblink.placed.json"
+
+[[lean_lib]]
+name = "VeryFPGA"
+needs = ["blinkyJson", "blinkyFasm", "blinkyBit", "ctrlJson", "ctrlFasm", "ctrlBit", "ctrlPlaced"]
+# Compile the library to native code so that the build-time decoders
+# (load_fasm, routing) run compiled instead of in the interpreter.
+precompileModules = true
